@@ -132,12 +132,28 @@ export default function TabTwoScreen() {
       try {
         setIsLoading(true);
         const cat = await axios.get(
-          "https://myntra-clone-dq14.onrender.com/category"
+          "https://myntra-clone-dq14.onrender.com/category",
+          {
+            timeout: 60000,
+          }
         );
         setcategories(cat.data);
-      } catch (error) {
-        console.log(error);
-        setIsLoading(false);
+      } catch (error: unknown) {
+        if (axios.isAxiosError(error)) {
+          if (error.response) {
+            console.log(
+              "Response error:",
+              error.response.status,
+              error.response.data
+            );
+          } else if (error.request) {
+            console.log("No response received:", error.request);
+          } else {
+            console.log("Axios config error:", error.message);
+          }
+        } else {
+          console.log("Non-Axios error:", error);
+        }
       } finally {
         setIsLoading(false);
       }

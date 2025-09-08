@@ -112,10 +112,12 @@ export default function Home() {
       try {
         setIsLoading(true);
         const cat = await axios.get(
-          "https://myntra-clone-dq14.onrender.com/category"
+          "https://myntra-clone-dq14.onrender.com/category",
+          { timeout: 60000 } // 60s
         );
         const product = await axios.get(
-          "https://myntra-clone-dq14.onrender.com/product"
+          "https://myntra-clone-dq14.onrender.com/product",
+          { timeout: 60000 } // 60s
         );
         setcategories(cat.data);
         setproduct(product.data);
